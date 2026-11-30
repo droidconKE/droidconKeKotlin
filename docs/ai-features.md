@@ -4,6 +4,8 @@ What's left before the AI features go on in production. The features themselves 
 [Architecture](architecture.md#ai-features). They were built live at DevFest Pwani 2026, and this
 plan comes from that build and the rehearsals before it. Tick each box as it's done.
 
+To hand the remaining work to a coding agent, use the prompt in [What to pick up next](ai-features-next.md).
+
 ## What we learned
 
 - **Most phones get the cloud.** No phone we tested could run Gemini Nano, so the cloud path is
