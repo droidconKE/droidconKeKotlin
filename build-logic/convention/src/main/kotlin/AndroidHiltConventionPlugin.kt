@@ -27,6 +27,18 @@ class AndroidHiltConventionPlugin : Plugin<Project> {
                 apply("com.google.devtools.ksp")
             }
 
+            // Dagger/Hilt's transitive kotlin-metadata-jvm lags behind newer Kotlin minor releases.
+            // Align it with the project's Kotlin version wherever an annotation processor pulls it in.
+            val kotlinVersion = libs.findVersion("kotlin").get().requiredVersion
+            configurations.configureEach {
+                resolutionStrategy.eachDependency {
+                    if (requested.group == "org.jetbrains.kotlin" && requested.name == "kotlin-metadata-jvm") {
+                        useVersion(kotlinVersion)
+                        because("Hilt's bundled kotlin-metadata-jvm lags behind Kotlin $kotlinVersion")
+                    }
+                }
+            }
+
             dependencies {
                 "implementation"(libs.findLibrary("android.hilt").get())
                 "implementation"(libs.findLibrary("android.hilt.navigation.compose").get())
