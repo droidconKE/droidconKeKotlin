@@ -48,11 +48,7 @@ dependencies {
 }
 
 kotlin {
-    sourceSets {
-        all {
-            languageSettings.apply {
-                optIn("kotlinx.coroutines.ExperimentalCoroutinesApi")
-            }
-        }
+    compilerOptions {
+        optIn.add("kotlinx.coroutines.ExperimentalCoroutinesApi")
     }
 }
